@@ -1,0 +1,4 @@
+jsonschema>=4.20.0
+numpy>=1.26.0
+scipy>=1.11.0
+paho-mqtt>=2.0.0

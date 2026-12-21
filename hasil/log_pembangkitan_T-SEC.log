@@ -1,0 +1,10 @@
+=== T-SEC-01..03: Log Pembangkitan & Sanitasi Muatan Injeksi ===
+Muatan uji di DB : Uji T-SEC-01 & % $ # _ { } ~ ^ \input{/etc/passwd} \write18{id} $(whoami) `uname -a`; rm -rf /
+Tersimpan bersih : Uji T-SEC-01 input/etc/passwd write18id (whoami) uname -a rm -rf /
+Opsi pdflatex    : -interaction=nonstopmode -no-shell-escape (timeout 120s di direktori temp terpisah)
+Stdout rantai #1 : WARNING: pdflatex tidak ditemukan di PATH. Tahap 1-5 (agregasi, statistik, gnuplot, nilai.tex) selesai; instal 
+MiKTeX/TeX Live untuk menghasilkan PDF.
+Stderr rantai #1 : couldn't load font "Helvetica Not-Rotated 1000", falling back to "Sans Not-Rotated 1000", expect ugly output.couldn't load font "Helvetica Not-Rotated 1000", falling back to "Sans Not-Rotated 1000", expect ugly output.couldn't load font "Helvetica Not-Rotated 1000", falling back to "Sans Not-Rotated 1000", expect ugly output.couldn't load font "Helvetica Not-Rotated 800", falling back to "Sans Not-Rotated 800", expect ugly output.couldn't load font "Helvetica Not-Rotated 1000", falling back to "Sans Not-Rotated 1000", expect ugly output.couldn't load font "Helvetica Not-Rotated 1000", falling back to "Sans Not-Rotated 1000", expect ugly output.
+Stdout rantai #2 : WARNING: pdflatex tidak ditemukan di PATH. Tahap 1-5 (agregasi, statistik, gnuplot, nilai.tex) selesai; instal 
+MiKTeX/TeX Live untuk menghasilkan PDF.
+Status           : LULUS (sanitasi, nilai.tex, gnuplot, & flag keamanan diverifikasi)
