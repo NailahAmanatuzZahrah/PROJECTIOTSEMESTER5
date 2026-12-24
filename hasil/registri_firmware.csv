@@ -1,4 +1,2 @@
 fw_version,fw_version_code,fw_sha256,fw_size_byte,chunk_size_byte,chunk_count,dibuat_pada,campaign_id,device_id,status_akhir,alasan_gagal
-0.2.0,2,2bb5ad91ad7f9fa610abaeca30937fe00400e10168594d1d03f1790bd35a7725,4800,2048,3,2026-12-17T14:04:41Z,ota-2026-01,g03-b01,CONFIRMED,
-0.2.0,2,2bb5ad91ad7f9fa610abaeca30937fe00400e10168594d1d03f1790bd35a7725,4800,2048,3,2026-12-17T14:04:41Z,ota-2026-02-fail,g03-b02,ROLLED_BACK,self_test_gagal
-0.2.0,2,2bb5ad91ad7f9fa610abaeca30937fe00400e10168594d1d03f1790bd35a7725,4800,2048,3,2026-12-17T14:04:41Z,ota-2026-03-badhash,g03-b03,FAILED,hash_tidak_cocok
+0.1.3,3,e9d9587d929c5619fecea1fe9540db9d45202846eb5970442bbffdc5069694b9,1273504,2048,622,2026-12-21T08:29:52Z,ota-20261221-01,g03-b01,OFFERED,

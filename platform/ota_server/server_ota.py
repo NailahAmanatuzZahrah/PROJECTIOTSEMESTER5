@@ -181,6 +181,7 @@ def jalankan_kampanye_mqtt(
     campaign_id: str,
     fw_version_code: int,
     laju_per_detik: float = 20.0,
+    progress_cb: Any = None,
 ) -> int:
     try:
         import paho.mqtt.client as mqtt  # type: ignore
@@ -218,7 +219,10 @@ def jalankan_kampanye_mqtt(
     conn.commit()
     ekspor_registri_csv(conn)
 
-    client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="iot5-5c-k3-ota-server")
+    client = mqtt.Client(
+        mqtt.CallbackAPIVersion.VERSION2,
+        client_id=f"iot5-5c-k3-ota-{campaign_id}-{int(time.time())}",
+    )
     use_tls = os.getenv("IOT5_MQTT_TLS", "false").lower() in ("1", "true", "yes") or int(port) == 8883
     if use_tls:
         client.tls_set()
@@ -231,16 +235,30 @@ def jalankan_kampanye_mqtt(
 
     topik_offer = f"iot5/{tenant}/{device_id}/ota/offer"
     topik_chunk = f"iot5/{tenant}/{device_id}/ota/chunk"
-    client.publish(topik_offer, json.dumps(manifes), qos=1).wait_for_publish()
-    print(f"[OTA-SERVER] Manifes dikirim ke {topik_offer} ({len(potongan)} potongan)")
+    if progress_cb:
+        progress_cb(0, len(potongan), "Mengirim manifes ota/offer...")
+    client.publish(topik_offer, json.dumps(manifes), qos=1).wait_for_publish(timeout=15)
+    print(f"[OTA-SERVER] Manifes dikirim ke {topik_offer} ({len(potongan)} potongan)", flush=True)
     time.sleep(1.0)
 
-    jeda = 1.0 / max(laju_per_detik, 1.0)
-    for p in potongan:
-        client.publish(topik_chunk, json.dumps(p), qos=1).wait_for_publish()
+    jeda = 1.0 / max(min(laju_per_detik, 10.0), 1.0)
+    for idx_p, p in enumerate(potongan, start=1):
+        for _ in range(3):
+            try:
+                if not client.is_connected():
+                    client.reconnect()
+                    time.sleep(0.5)
+                client.publish(topik_chunk, json.dumps(p), qos=1).wait_for_publish(timeout=15)
+                break
+            except Exception:
+                time.sleep(1.0)
+        else:
+            raise RuntimeError(f"Gagal mengirim potongan seq={p['seq']} setelah 3 percobaan")
+        if progress_cb:
+            progress_cb(idx_p, len(potongan), f"Mengirim potongan {idx_p}/{len(potongan)}...")
         time.sleep(jeda)
 
-    print(f"[OTA-SERVER] Seluruh {len(potongan)} potongan selesai dikirim.")
+    print(f"[OTA-SERVER] Seluruh {len(potongan)} potongan selesai dikirim.", flush=True)
     client.loop_stop()
     client.disconnect()
     return 0

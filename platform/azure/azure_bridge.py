@@ -105,6 +105,7 @@ class AzureCosmosBridge:
                 "x-ms-version": "2018-12-31",
                 "authorization": auth,
                 "x-ms-documentdb-partitionkey": json.dumps(pk_vals),
+                "x-ms-documentdb-is-upsert": "True",
                 "Content-Type": "application/json; charset=utf-8",
             },
         )
